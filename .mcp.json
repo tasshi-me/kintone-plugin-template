@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "kintone-docs": {
+      "type": "http",
+      "url": "https://mcp.cybozu.dev/mcp"
+    },
+    "kintone": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["kintone-mcp-server"],
+      "env": {
+        "KINTONE_BASE_URL": "${KINTONE_BASE_URL}",
+        "KINTONE_USERNAME": "${KINTONE_USERNAME}",
+        "KINTONE_PASSWORD": "${KINTONE_PASSWORD}"
+      }
+    }
+  }
+}

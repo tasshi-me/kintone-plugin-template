@@ -2,7 +2,7 @@ import { defineConfig } from "@rsbuild/core";
 import { pluginReact } from "@rsbuild/plugin-react";
 import { pluginTypeCheck } from "@rsbuild/plugin-type-check";
 
-export default defineConfig({
+export default defineConfig(({ envMode }) => ({
   plugins: [pluginReact(), pluginTypeCheck()],
   source: {
     entry: {
@@ -11,9 +11,7 @@ export default defineConfig({
       config: { import: "./src/config/index.tsx", html: false },
     },
   },
-  performance: {
-    chunkSplit: { strategy: "all-in-one" },
-  },
+  splitChunks: false,
   output: {
     distPath: {
       root: "lib",
@@ -31,5 +29,7 @@ export default defineConfig({
     },
     dataUriLimit: Number.MAX_SAFE_INTEGER,
     filenameHash: false,
+    // watchモードでは出力先を削除しない (plugin pack --watch が lib を参照しているため)
+    cleanDistPath: envMode !== "watch",
   },
-});
+}));

@@ -12,8 +12,9 @@ kintoneプラグインの開発テンプレート
 - **Rsbuild**: 高速なビルドツール
 - **エントリーポイント分離**: デスクトップ、モバイル、設定画面を個別に管理
 - **コード品質管理**: ESLint + Prettierによる自動フォーマット
-- **自動パッケージング**: kintone-plugin-packerによるプラグインパッケージの生成
-- **自動アップロード**: kintone-plugin-uploaderによる開発環境への自動アップロード
+- **自動パッケージング**: cli-kintone (`plugin pack`) によるプラグインパッケージの生成
+- **自動アップロード**: cli-kintone (`plugin upload`) による開発環境への自動アップロード
+- **AIによる開発支援**: kintone MCP Server と kintone Documentation MCP Server の設定 (`.mcp.json`)
 
 ## 必要要件
 
@@ -28,7 +29,7 @@ npm install
 
 # プライベートキーの生成（初回のみ）
 # プラグインのパッケージングに必要です
-npx @kintone/plugin-packer --ppk private.ppk --init
+npm run keygen
 ```
 
 ## 開発の流れ
@@ -41,6 +42,7 @@ npm start
 ```
 
 このコマンドは以下を実行します:
+
 - ソースコードのビルド
 - プラグインのパッケージング
 - kintone環境への自動アップロード
@@ -68,6 +70,7 @@ npm run build:package
 ```
 
 ビルド成果物:
+
 - `lib/`: ビルドされたJavaScript/CSSファイル
 - `dist/plugin.zip`: kintoneにインストール可能なプラグインパッケージ
 
@@ -83,7 +86,7 @@ npm run fix
 
 ## プロジェクト構造
 
-```
+```text
 .
 ├── src/
 │   ├── config/          # 設定画面（React）
@@ -102,6 +105,7 @@ npm run fix
 │   └── manifest.json    # プラグインマニフェスト
 ├── lib/                 # ビルド出力先
 ├── dist/                # プラグインパッケージ出力先
+├── .mcp.json            # MCPサーバーの設定
 ├── rsbuild.config.ts    # Rsbuild設定
 └── tsconfig.json        # TypeScript設定
 ```
@@ -111,13 +115,21 @@ npm run fix
 `npm start`や`npm run upload`を使用する場合は、以下の環境変数を設定してください:
 
 ```bash
-# .envファイルを作成するか、環境変数を設定
 KINTONE_BASE_URL=https://your-subdomain.cybozu.com
 KINTONE_USERNAME=your-username
 KINTONE_PASSWORD=your-password
 ```
 
-詳細は[@kintone/plugin-uploader](https://github.com/kintone/js-sdk/tree/master/packages/plugin-uploader)のドキュメントを参照してください。
+詳細は[cli-kintone](https://cli.kintone.dev/guide/commands/plugin-upload/)のドキュメントを参照してください。
+
+## AIによる開発支援 (MCP)
+
+`.mcp.json` に次の2つのMCPサーバーを設定しています。
+
+- [kintone Documentation MCP Server](https://cybozu.dev/ja/kintone/ai/kintone-documentation-mcp-overview/): cybozu.devのドキュメントを検索できるリモートMCPサーバー
+- [kintone MCP Server](https://github.com/kintone/mcp-server): kintoneのアプリやレコードを操作できるローカルMCPサーバー (`@kintone/mcp-server`)
+
+kintone MCP Serverは、上記の環境変数 (`KINTONE_BASE_URL`、`KINTONE_USERNAME`、`KINTONE_PASSWORD`) を使ってkintoneに接続します。
 
 ## カスタマイズ
 
@@ -133,15 +145,16 @@ KINTONE_PASSWORD=your-password
 
 ## スクリプト一覧
 
-| コマンド | 説明 |
-|---------|------|
-| `npm start` | 開発サーバー起動（ビルド + アップロード + 監視） |
-| `npm run build` | プロダクションビルド |
-| `npm run build:js` | JavaScriptのビルドのみ |
-| `npm run build:package` | プラグインパッケージの作成のみ |
-| `npm run lint` | リントチェック |
-| `npm run fix` | リントの自動修正 |
-| `npm run upload` | プラグインのアップロード |
+| コマンド                | 説明                                             |
+| ----------------------- | ------------------------------------------------ |
+| `npm start`             | 開発サーバー起動（ビルド + アップロード + 監視） |
+| `npm run build`         | プロダクションビルド                             |
+| `npm run build:js`      | JavaScriptのビルドのみ                           |
+| `npm run build:package` | プラグインパッケージの作成のみ                   |
+| `npm run lint`          | リントチェック                                   |
+| `npm run fix`           | リントの自動修正                                 |
+| `npm run upload`        | プラグインのアップロード                         |
+| `npm run keygen`        | プラグインの秘密鍵の生成                         |
 
 ## ライセンス
 
@@ -153,7 +166,7 @@ tasshi <tasshi.me@gmail.com>
 
 ## 参考リンク
 
-- [kintone developer network](https://developer.cybozu.io/hc/ja)
-- [kintone JavaScript SDK](https://github.com/kintone/js-sdk)
-- [Rsbuild](https://rsbuild.dev/)
+- [cybozu developer network](https://cybozu.dev/ja/kintone/)
+- [cli-kintone](https://cli.kintone.dev/)
+- [Rsbuild](https://rsbuild.rs/)
 - [React](https://react.dev/)
