@@ -1,4 +1,5 @@
 {
   "extends": ["config:recommended"],
-  "rebaseWhen": "conflicted"
+  "rebaseWhen": "conflicted",
+  "minimumReleaseAge": "1 day"
 }
