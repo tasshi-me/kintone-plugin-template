@@ -1,0 +1,6 @@
+[tools]
+pnpm = "12.30.1"
+
+[settings]
+# Node.js のバージョンは .node-version で管理する (GitHub Actions など他のツールとの互換性のため)
+idiomatic_version_file_enable_tools = ["node"]

@@ -18,8 +18,10 @@ kintoneプラグインの開発テンプレート
 
 ## 必要要件
 
-- Node.js (`.node-version`ファイルで指定されたバージョンを推奨)
-- pnpm (`corepack enable` で `package.json` の `packageManager` に指定されたバージョンが使われます)
+- Node.js (`.node-version` で指定)
+- pnpm (`mise.toml` で指定)
+
+[mise](https://mise.jdx.dev/) を使う場合は、`mise install` でどちらもインストールできます。
 
 ## セットアップ
 
