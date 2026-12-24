@@ -11,7 +11,7 @@
     "build": "run-s build:js build:package",
     "build:js": "rsbuild build",
     "build:package": "cli-kintone plugin pack --input lib/manifest.json --output dist/plugin.zip --private-key private.ppk",
-    "build:package:dev": "cli-kintone plugin pack --input lib/manifest.dev.json --output dist/plugin.zip --private-key private.dev.ppk",
+    "build:package:dev": "cli-kintone plugin pack --input lib/manifest.dev.json --output dist/plugin.dev.zip --private-key private.dev.ppk",
     "fix": "run-p fix:*",
     "fix:eslint": "eslint . --max-warnings 0 --fix",
     "fix:prettier": "prettier --write '**/*.{json,json5,md,yml,yaml}' --cache",
@@ -23,9 +23,9 @@
     "lint:prettier": "prettier --check '**/*.{json,json5,md,yml,yaml}' --cache",
     "start": "run-s build:js build:package:dev start:watch",
     "start:watch": "run-p watch:* upload",
-    "upload": "cli-kintone plugin upload --input dist/plugin.zip --yes --watch",
+    "upload": "cli-kintone plugin upload --input dist/plugin.dev.zip --yes --watch",
     "watch:js": "rsbuild build --watch --env-mode watch",
-    "watch:package": "cli-kintone plugin pack --input lib/manifest.dev.json --output dist/plugin.zip --private-key private.dev.ppk --watch"
+    "watch:package": "cli-kintone plugin pack --input lib/manifest.dev.json --output dist/plugin.dev.zip --private-key private.dev.ppk --watch"
   },
   "dependencies": {
     "@kintone/rest-api-client": "^7.0.1",

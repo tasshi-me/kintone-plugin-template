@@ -79,7 +79,8 @@ pnpm run build:package
 ビルド成果物:
 
 - `lib/`: ビルドされたJavaScript/CSSファイル
-- `dist/plugin.zip`: kintoneにインストール可能なプラグインパッケージ
+- `dist/plugin.zip`: kintoneにインストール可能なプラグインパッケージ (本番用)
+- `dist/plugin.dev.zip`: 開発用のプラグインパッケージ (`pnpm start` や `pnpm run build:package:dev` で生成)
 
 ## コード品質
 
@@ -172,7 +173,7 @@ kintone MCP Serverは、上記の環境変数 (`KINTONE_BASE_URL`、`KINTONE_USE
 | `pnpm run build:package:dev` | 開発用マニフェストでプラグインパッケージを作成   |
 | `pnpm run lint`              | リントチェック                                   |
 | `pnpm run fix`               | リントの自動修正                                 |
-| `pnpm run upload`            | プラグインのアップロード                         |
+| `pnpm run upload`            | 開発用プラグインのアップロード                   |
 | `pnpm run keygen`            | 本番用・開発用の秘密鍵の生成                     |
 | `pnpm run keygen:dev`        | 開発用の秘密鍵の生成                             |
 
