@@ -9,8 +9,8 @@
     "ja": "kintoneプラグイン開発テンプレート"
   },
   "description": {
-    "en": "Template for kintone plugin",
-    "ja": "kintoneプラグインの開発テンプレートです。"
+    "en": "Template for kintone plugin (production)",
+    "ja": "kintoneプラグインの開発テンプレートです。(本番用)"
   },
   "homepage_url": {
     "en": "https://github.com/tasshi-me/kintone-plugin-template",
