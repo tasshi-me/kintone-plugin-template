@@ -6,8 +6,8 @@
     },
     "kintone": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["kintone-mcp-server"],
+      "command": "pnpm",
+      "args": ["exec", "kintone-mcp-server"],
       "env": {
         "KINTONE_BASE_URL": "${KINTONE_BASE_URL}",
         "KINTONE_USERNAME": "${KINTONE_USERNAME}",

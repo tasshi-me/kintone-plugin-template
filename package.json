@@ -12,8 +12,8 @@
     "build:js": "rsbuild build",
     "build:package": "cli-kintone plugin pack --input lib/manifest.json --output dist/plugin.zip --private-key private.ppk",
     "fix": "run-p fix:*",
-    "fix:eslint": "run-s 'lint:eslint -- --fix'",
-    "fix:prettier": "run-s 'lint:prettier -- --write'",
+    "fix:eslint": "eslint . --max-warnings 0 --fix",
+    "fix:prettier": "prettier --write '**/*.{json,json5,md,yml,yaml}' --cache",
     "keygen": "cli-kintone plugin keygen --output private.ppk",
     "lint": "run-p lint:*",
     "lint:eslint": "eslint . --max-warnings 0",
@@ -22,7 +22,7 @@
     "start:watch": "run-p watch:* upload",
     "upload": "cli-kintone plugin upload --input dist/plugin.zip --watch",
     "watch:js": "rsbuild build --watch --env-mode watch",
-    "watch:package": "run-s 'build:package -- --watch'"
+    "watch:package": "cli-kintone plugin pack --input lib/manifest.json --output dist/plugin.zip --private-key private.ppk --watch"
   },
   "dependencies": {
     "@kintone/rest-api-client": "^7.0.1",
@@ -44,5 +44,6 @@
     "npm-run-all2": "^9.1.0",
     "prettier": "^3.10.3",
     "typescript": "~6.0.3"
-  }
+  },
+  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
 }

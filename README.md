@@ -19,17 +19,17 @@ kintoneプラグインの開発テンプレート
 ## 必要要件
 
 - Node.js (`.node-version`ファイルで指定されたバージョンを推奨)
-- npm
+- pnpm (`corepack enable` で `package.json` の `packageManager` に指定されたバージョンが使われます)
 
 ## セットアップ
 
 ```bash
 # 依存関係のインストール
-npm install
+pnpm install
 
 # プライベートキーの生成（初回のみ）
 # プラグインのパッケージングに必要です
-npm run keygen
+pnpm run keygen
 ```
 
 ## 開発の流れ
@@ -38,7 +38,7 @@ npm run keygen
 
 ```bash
 # 開発サーバーの起動（ビルド + アップロード + 監視）
-npm start
+pnpm start
 ```
 
 このコマンドは以下を実行します:
@@ -60,13 +60,13 @@ npm start
 
 ```bash
 # プロダクションビルド
-npm run build
+pnpm run build
 
 # JavaScriptのビルドのみ
-npm run build:js
+pnpm run build:js
 
 # プラグインパッケージの作成のみ
-npm run build:package
+pnpm run build:package
 ```
 
 ビルド成果物:
@@ -78,10 +78,10 @@ npm run build:package
 
 ```bash
 # リントチェック
-npm run lint
+pnpm run lint
 
 # リントの自動修正
-npm run fix
+pnpm run fix
 ```
 
 ## プロジェクト構造
@@ -112,7 +112,7 @@ npm run fix
 
 ## 環境変数の設定
 
-`npm start`や`npm run upload`を使用する場合は、以下の環境変数を設定してください:
+`pnpm start`や`pnpm run upload`を使用する場合は、以下の環境変数を設定してください:
 
 ```bash
 KINTONE_BASE_URL=https://your-subdomain.cybozu.com
@@ -141,20 +141,20 @@ kintone MCP Serverは、上記の環境変数 (`KINTONE_BASE_URL`、`KINTONE_USE
 
 1. 必要なファイル（`src/desktop/`, `src/mobile/`, `src/config/`）を編集
 2. 必要に応じて`src/helpers/`にヘルパー関数を追加
-3. `npm start`で変更を確認
+3. `pnpm start`で変更を確認
 
 ## スクリプト一覧
 
-| コマンド                | 説明                                             |
-| ----------------------- | ------------------------------------------------ |
-| `npm start`             | 開発サーバー起動（ビルド + アップロード + 監視） |
-| `npm run build`         | プロダクションビルド                             |
-| `npm run build:js`      | JavaScriptのビルドのみ                           |
-| `npm run build:package` | プラグインパッケージの作成のみ                   |
-| `npm run lint`          | リントチェック                                   |
-| `npm run fix`           | リントの自動修正                                 |
-| `npm run upload`        | プラグインのアップロード                         |
-| `npm run keygen`        | プラグインの秘密鍵の生成                         |
+| コマンド                 | 説明                                             |
+| ------------------------ | ------------------------------------------------ |
+| `pnpm start`             | 開発サーバー起動（ビルド + アップロード + 監視） |
+| `pnpm run build`         | プロダクションビルド                             |
+| `pnpm run build:js`      | JavaScriptのビルドのみ                           |
+| `pnpm run build:package` | プラグインパッケージの作成のみ                   |
+| `pnpm run lint`          | リントチェック                                   |
+| `pnpm run fix`           | リントの自動修正                                 |
+| `pnpm run upload`        | プラグインのアップロード                         |
+| `pnpm run keygen`        | プラグインの秘密鍵の生成                         |
 
 ## ライセンス
 
