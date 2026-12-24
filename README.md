@@ -104,7 +104,8 @@ pnpm run fix
 │   ├── helpers/         # ヘルパー関数
 │   └── types/           # 型定義
 ├── public/
-│   └── manifest.json    # プラグインマニフェスト
+│   ├── manifest.json    # プラグインマニフェスト (本番用)
+│   └── manifest.dev.json # プラグインマニフェスト (開発用)
 ├── lib/                 # ビルド出力先
 ├── dist/                # プラグインパッケージ出力先
 ├── .env.example         # 環境変数のテンプレート
@@ -145,6 +146,10 @@ kintone MCP Serverは、上記の環境変数 (`KINTONE_BASE_URL`、`KINTONE_USE
 
 `public/manifest.json`を編集して、プラグインの名前、説明、アイコンなどを変更してください。
 
+`pnpm start`では、開発用の`public/manifest.dev.json`を使ってパッケージングします。
+開発用のマニフェストでは、プラグイン名に「(開発版)」を付けています。
+`manifest.json`を変更したときは、`manifest.dev.json`も合わせて更新してください。
+
 ### 機能の追加
 
 1. 必要なファイル（`src/desktop/`, `src/mobile/`, `src/config/`）を編集
@@ -153,16 +158,17 @@ kintone MCP Serverは、上記の環境変数 (`KINTONE_BASE_URL`、`KINTONE_USE
 
 ## スクリプト一覧
 
-| コマンド                 | 説明                                             |
-| ------------------------ | ------------------------------------------------ |
-| `pnpm start`             | 開発サーバー起動（ビルド + アップロード + 監視） |
-| `pnpm run build`         | プロダクションビルド                             |
-| `pnpm run build:js`      | JavaScriptのビルドのみ                           |
-| `pnpm run build:package` | プラグインパッケージの作成のみ                   |
-| `pnpm run lint`          | リントチェック                                   |
-| `pnpm run fix`           | リントの自動修正                                 |
-| `pnpm run upload`        | プラグインのアップロード                         |
-| `pnpm run keygen`        | プラグインの秘密鍵の生成                         |
+| コマンド                     | 説明                                             |
+| ---------------------------- | ------------------------------------------------ |
+| `pnpm start`                 | 開発サーバー起動（ビルド + アップロード + 監視） |
+| `pnpm run build`             | プロダクションビルド                             |
+| `pnpm run build:js`          | JavaScriptのビルドのみ                           |
+| `pnpm run build:package`     | プラグインパッケージの作成のみ                   |
+| `pnpm run build:package:dev` | 開発用マニフェストでプラグインパッケージを作成   |
+| `pnpm run lint`              | リントチェック                                   |
+| `pnpm run fix`               | リントの自動修正                                 |
+| `pnpm run upload`            | プラグインのアップロード                         |
+| `pnpm run keygen`            | プラグインの秘密鍵の生成                         |
 
 ## ライセンス
 
