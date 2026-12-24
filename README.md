@@ -153,7 +153,7 @@ kintone MCP Serverは、上記の環境変数 (`KINTONE_BASE_URL`、`KINTONE_USE
 `public/manifest.json`を編集して、プラグインの名前、説明、アイコンなどを変更してください。
 
 `pnpm start`では、開発用の`public/manifest.dev.json`を使ってパッケージングします。
-開発用のマニフェストでは、プラグイン名に「(開発版)」を付けています。
+開発用のマニフェストでは、プラグイン名に「(開発用)」を付けています。
 `manifest.json`を変更したときは、`manifest.dev.json`も合わせて更新してください。
 
 ### 機能の追加
