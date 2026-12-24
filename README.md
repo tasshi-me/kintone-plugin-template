@@ -29,10 +29,15 @@ kintoneプラグインの開発テンプレート
 # 依存関係のインストール
 pnpm install
 
-# プライベートキーの生成（初回のみ）
-# プラグインのパッケージングに必要です
+# 秘密鍵の生成（初回のみ）
+# 本番用 (private.ppk) と開発用 (private.dev.ppk) の2つを生成します
 pnpm run keygen
 ```
+
+本番用と開発用で鍵を分けているため、プラグインIDも別になります。
+同じkintone環境に、本番用と開発用のプラグインを並べてインストールできます。
+
+すでに `private.ppk` がある場合は、`pnpm run keygen:dev` で開発用の鍵だけを生成してください。
 
 ## 開発の流れ
 
@@ -168,7 +173,8 @@ kintone MCP Serverは、上記の環境変数 (`KINTONE_BASE_URL`、`KINTONE_USE
 | `pnpm run lint`              | リントチェック                                   |
 | `pnpm run fix`               | リントの自動修正                                 |
 | `pnpm run upload`            | プラグインのアップロード                         |
-| `pnpm run keygen`            | プラグインの秘密鍵の生成                         |
+| `pnpm run keygen`            | 本番用・開発用の秘密鍵の生成                     |
+| `pnpm run keygen:dev`        | 開発用の秘密鍵の生成                             |
 
 ## ライセンス
 
