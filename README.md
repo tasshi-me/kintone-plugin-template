@@ -107,6 +107,7 @@ pnpm run fix
 │   └── manifest.json    # プラグインマニフェスト
 ├── lib/                 # ビルド出力先
 ├── dist/                # プラグインパッケージ出力先
+├── .env.example         # 環境変数のテンプレート
 ├── .mcp.json            # MCPサーバーの設定
 ├── rsbuild.config.ts    # Rsbuild設定
 └── tsconfig.json        # TypeScript設定
@@ -116,6 +117,10 @@ pnpm run fix
 
 `pnpm start`や`pnpm run upload`、kintone MCP Serverを使用する場合は、以下の環境変数を設定してください。
 miseを使っている場合は、リポジトリ直下の `.env` に書くと自動で読み込まれます (`.env` はGitの管理対象外です)。
+
+```bash
+cp .env.example .env
+```
 
 ```dotenv
 KINTONE_BASE_URL=https://your-subdomain.cybozu.com
