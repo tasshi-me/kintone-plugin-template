@@ -203,7 +203,7 @@ importers:
         version: 1.22.8(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       '@kintone/dts-gen':
         specifier: ^10.0.0
-        version: 10.0.0(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
+        version: 10.0.1(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)
       '@kintone/mcp-server':
         specifier: ^1.13.0
         version: 1.13.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
@@ -753,8 +753,8 @@ packages:
     engines: {node: '>=22'}
     hasBin: true
 
-  '@kintone/dts-gen@10.0.0':
-    resolution: {integrity: sha512-myVbucOO4d3WItdombrnrwW23mmI/ZTvZ1bqaaKndjc8zh4+3T+LLYYcDkqAxXezK3EK9/w6B1cqbV1aOTSlyg==}
+  '@kintone/dts-gen@10.0.1':
+    resolution: {integrity: sha512-o6qJoxwrzIMfcYAreZn3urD94IoMCatNVCmioKsu7+iWMT/+Q+sr58VwPNfkH2W8LPyi4udzP5T8iAndAKwn0g==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -1258,6 +1258,9 @@ packages:
 
   axios@1.20.0:
     resolution: {integrity: sha512-r8aOh8j9cGKpgQAqpzrUHnSIc6a59Y3Xf/cv8sy1DrHCkZHzQGEuoq1tARk6qSyDdtQGSDgpb9kFlruzPvrgwg==}
+
+  axios@1.22.0:
+    resolution: {integrity: sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g==}
 
   axobject-query@4.1.0:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==}
@@ -3597,10 +3600,10 @@ snapshots:
       - debug
       - supports-color
 
-  '@kintone/dts-gen@10.0.0(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
+  '@kintone/dts-gen@10.0.1(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:
       '@cybozu/eslint-config': 24.3.0(@typescript-eslint/utils@8.77.0(eslint@10.17.0(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(eslint@9.39.5(supports-color@7.2.0))(prettier@3.8.5)(supports-color@7.2.0)(typescript@6.0.3)
-      axios: 1.20.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
+      axios: 1.22.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0)
       commander: 12.1.0
       eslint: 9.39.5(supports-color@7.2.0)
       form-data: 4.0.6
@@ -4201,6 +4204,15 @@ snapshots:
       form-data: 4.0.6
       https-proxy-agent: 5.0.1(supports-color@7.2.0)
       proxy-from-env: 2.1.0
+    transitivePeerDependencies:
+      - debug
+      - supports-color
+
+  axios@1.22.0(debug@4.4.3(supports-color@7.2.0))(supports-color@7.2.0):
+    dependencies:
+      follow-redirects: 1.16.3(debug@4.4.3(supports-color@7.2.0))
+      form-data: 4.0.6
+      https-proxy-agent: 5.0.1(supports-color@7.2.0)
     transitivePeerDependencies:
       - debug
       - supports-color
