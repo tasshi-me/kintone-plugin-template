@@ -5,8 +5,8 @@
   "type": "APP",
   "icon": "image/icon.png",
   "name": {
-    "en": "kintone-plugin-template (development)",
-    "ja": "kintoneプラグイン開発テンプレート (開発用)"
+    "en": "kintone-plugin-template (dev)",
+    "ja": "kintoneプラグイン開発テンプレート (開発版)"
   },
   "description": {
     "en": "Template for kintone plugin (development)",
