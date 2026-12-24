@@ -10,36 +10,43 @@
   "scripts": {
     "build": "run-s build:js build:package",
     "build:js": "rsbuild build",
-    "build:package": "kintone-plugin-packer --ppk private.ppk --out dist/plugin.zip lib",
+    "build:package": "cli-kintone plugin pack --input lib/manifest.json --output dist/plugin.zip --private-key private.ppk",
+    "build:package:dev": "cli-kintone plugin pack --input lib/manifest.dev.json --output dist/plugin.dev.zip --private-key private.dev.ppk",
     "fix": "run-p fix:*",
-    "fix:eslint": "run-s 'lint:eslint -- --fix'",
-    "fix:prettier": "run-s 'lint:prettier -- --write'",
+    "fix:eslint": "eslint . --max-warnings 0 --fix",
+    "fix:prettier": "prettier --write '**/*.{json,json5,md,yml,yaml}' --cache",
+    "keygen": "run-p keygen:*",
+    "keygen:dev": "cli-kintone plugin keygen --output private.dev.ppk",
+    "keygen:prod": "cli-kintone plugin keygen --output private.ppk",
     "lint": "run-p lint:*",
     "lint:eslint": "eslint . --max-warnings 0",
     "lint:prettier": "prettier --check '**/*.{json,json5,md,yml,yaml}' --cache",
-    "start": "node scripts/npm-start.js",
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "upload": "cli-kintone plugin upload --input dist/plugin.zip --watch"
+    "start": "run-s build:js build:package:dev start:watch",
+    "start:watch": "run-p watch:* upload",
+    "upload": "cli-kintone plugin upload --input dist/plugin.dev.zip --yes --watch",
+    "watch:js": "rsbuild build --watch --env-mode watch",
+    "watch:package": "cli-kintone plugin pack --input lib/manifest.dev.json --output dist/plugin.dev.zip --private-key private.dev.ppk --watch"
   },
   "dependencies": {
-    "@kintone/rest-api-client": "^6.1.0",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "@kintone/rest-api-client": "^7.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@cybozu/eslint-config": "^25.0.0",
-    "@kintone/cli": "^1.16.1",
-    "@kintone/dts-gen": "^9.0.0",
-    "@kintone/plugin-packer": "^9.0.0",
-    "@rsbuild/core": "^1.6.12",
-    "@rsbuild/plugin-react": "^1.4.2",
-    "@rsbuild/plugin-type-check": "^1.3.2",
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "eslint": "^9.39.1",
-    "eslint-plugin-package-json": "^0.85.0",
-    "npm-run-all": "^4.1.5",
-    "prettier": "^3.7.4",
-    "typescript": "^5.9.3"
-  }
+    "@cybozu/eslint-config": "^26.3.0",
+    "@kintone/cli": "^1.22.8",
+    "@kintone/dts-gen": "^10.0.0",
+    "@kintone/mcp-server": "^1.13.0",
+    "@rsbuild/core": "^2.3.10",
+    "@rsbuild/plugin-react": "^2.1.1",
+    "@rsbuild/plugin-type-check": "^2.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-package-json": "^1.15.1",
+    "npm-run-all2": "^9.1.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3"
+  },
+  "packageManager": "pnpm@12.30.1+sha512.d097715d3b7b03933428fe0674dbcebd8feba73d08a05d9e0280138846b4aefecf56d8bf809fca0cd7e7362f28e16cb5fdd5fcd9effd5b44269da9895d4ac7a9"
 }

@@ -5,12 +5,12 @@
   "type": "APP",
   "icon": "image/icon.png",
   "name": {
-    "en": "kintone-plugin-template",
-    "ja": "kintoneプラグイン開発テンプレート"
+    "en": "kintone-plugin-template (release)",
+    "ja": "kintoneプラグイン開発テンプレート (リリース版)"
   },
   "description": {
-    "en": "Template for kintone plugin",
-    "ja": "kintoneプラグインの開発テンプレートです。"
+    "en": "Template for kintone plugin (release)",
+    "ja": "kintoneプラグインの開発テンプレートです。(リリース版)"
   },
   "homepage_url": {
     "en": "https://github.com/tasshi-me/kintone-plugin-template",
