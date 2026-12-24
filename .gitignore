@@ -3,6 +3,9 @@
 !.vscode/extensions.json
 .idea
 
+## Claude Code
+.claude/settings.local.json
+
 ## Dependencies
 node_modules
 
